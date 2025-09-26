@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PC E-SHOP PRO</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+        }
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+        header {
+            background-color: #2c3e50;
+            color: #fff;
+            padding: 40px 0;
+            text-align: center;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 3.5em;
+            letter-spacing: 2px;
+        }
+        header p {
+            font-size: 1.2em;
+            margin-top: 10px;
+        }
+        .hero-section {
+            background: url('https://via.placeholder.com/1500x500/007bff/ffffff?text=Modern+PCs') no-repeat center center/cover;
+            color: #fff;
+            text-align: center;
+            padding: 100px 20px;
+            position: relative;
+        }
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+        }
+        .hero-section .content {
+            position: relative;
+            z-index: 1;
+        }
+        .hero-section h2 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+        }
+        .hero-section p {
+            font-size: 1.5em;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.7);
+        }
+        .btn {
+            display: inline-block;
+            background-color: #007bff;
+            color: #fff;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 1.1em;
+            transition: background-color 0.3s ease;
+        }
+        .btn:hover {
+            background-color: #0056b3;
+        }
+        .features-section {
+            background-color: #fff;
+            padding: 60px 0;
+            text-align: center;
+        }
+        .features-section h2 {
+            font-size: 2.5em;
+            margin-bottom: 40px;
+            color: #2c3e50;
+        }
+        .feature-item {
+            display: inline-block;
+            width: 30%;
+            margin: 0 1.5%;
+            vertical-align: top;
+        }
+        .feature-item img {
+            max-width: 80px;
+            margin-bottom: 20px;
+        }
+        .feature-item h3 {
+            font-size: 1.5em;
+            color: #007bff;
+        }
+        .product-section {
+            padding: 60px 0;
+            text-align: center;
+            background-color: #eef3f2;
+        }
+        .product-section h2 {
+            font-size: 2.5em;
+            margin-bottom: 40px;
+            color: #2c3e50;
+        }
+        .product-card {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            margin-bottom: 30px;
+            display: inline-block;
+            width: 30%;
+            margin: 0 1.5%;
+            vertical-align: top;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+        .product-card img {
+            max-width: 100%;
+            height: 200px;
+            object-fit: contain;
+            margin-bottom: 20px;
+        }
+        .product-card h3 {
+            font-size: 1.8em;
+            margin-bottom: 10px;
+            color: #007bff;
+        }
+        .product-card p {
+            font-size: 1.1em;
+            color: #555;
+            margin-bottom: 15px;
+        }
+        .price {
+            font-size: 2.2em;
+            font-weight: bold;
+            color: #28a745;
+            margin-bottom: 15px;
+        }
+        .free-delivery {
+            font-size: 1.1em;
+            color: #28a745;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        .order-form-section {
+            background-color: #f4f7f6;
+            padding: 60px 0;
+            text-align: center;
+        }
+        .order-form-section h2 {
+            font-size: 2.5em;
+            margin-bottom: 40px;
+            color: #2c3e50;
+        }
+        .order-form {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: right;
+        }
+        .order-form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #555;
+        }
+        .order-form input[type="text"],
+        .order-form input[type="tel"],
+        .order-form input[type="email"],
+        .order-form select {
+            width: calc(100% - 20px);
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1em;
+            box-sizing: border-box;
+        }
+        .order-form select {
+            appearance: none;
+            background-color: #fff;
+            background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23007bff%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13.2-5.4H18.2c-4.1%200-7.9%201.5-10.9%204.4-3.5%203.2-5.4%207.6-5.4%2012.3%200%204.6%201.8%209.1%205.4%2012.3L128.9%20251.2c3.2%203.5%207.6%205.4%2012.3%205.4s9.1-1.8%2012.3-5.4l119-119c3.5-3.2%205.4-7.6%205.4-12.3s-1.8-9.1-5.4-12.3z%22%2F%3E%3C%2Fsvg%3E');
+            background-repeat: no-repeat;
+            background-position: left 10px center;
+            background-size: 12px;
+            padding-right: 40px; /* Adjust padding for arrow */
+        }
+        .payment-options {
+            margin-top: 30px;
+            margin-bottom: 30px;
+            text-align: right;
+        }
+        .payment-options h3 {
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+        .payment-option {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end; /* Align to the right */
+        }
+        .payment-option input[type="radio"] {
+            margin-right: 10px; /* Space between radio and label */
+            margin-left: 0; /* Remove default margin-left */
+        }
+        .payment-option label {
+            margin-bottom: 0;
+            font-weight: normal;
+        }
+        .payment-info {
+            font-size: 0.9em;
+            color: #777;
+            margin-top: 5px;
+            text-align: right;
+        }
+        .order-form button {
+            background-color: #28a745;
+            color: #fff;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            width: auto;
+        }
+        .order-form button:hover {
+            background-color: #218838;
+        }
+        footer {
+            background-color: #2c3e50;
+            color: #fff;
+            text-align: center;
+            padding: 30px 0;
+            font-size: 0.9em;
+        }
+        .whatsapp-float {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background-color: #25D366;
+            color: white;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            text-decoration: none;
+        }
+        .whatsapp-float:hover {
+            background-color: #1DA851;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>PC E-SHOP PRO</h1>
+            <p>متجرك المتكامل لأقوى الحواسيب وأفضل الأسعار</p>
+        </div>
+    </header>
+
+    <section class="hero-section">
+        <div class="container content">
+            <h2>تجربة حوسبة لا مثيل لها</h2>
+            <p>اكتشف أحدث وأقوى الحواسيب المكتبية والمحمولة التي تلبي جميع احتياجاتك، من العمل الاحترافي إلى الألعاب المتقدمة.</p>
+            <a href="#order-form-section" class="btn">اطلب حاسوبك الآن</a>
+        </div>
+    </section>
+
+    <section class="features-section">
+        <div class="container">
+            <h2>لماذا تختار PC E-SHOP PRO؟</h2>
+            <div class="feature-item">
+                <img src="https://via.placeholder.com/80x80?text=Speed" alt="سرعة فائقة">
+                <h3>أداء فائق</h3>
+                <p>حواسيبنا مصممة لتقديم أقصى سرعة وكفاءة، لتجربة استخدام سلسة وممتعة.</p>
+            </div>
+            <div class="feature-item">
+                <img src="https://via.placeholder.com/80x80?text=Quality" alt="جودة عالية">
+                <h3>جودة مضمونة</h3>
+                <p>نقدم لك حواسيب من أفضل العلامات التجارية العالمية بجودة يمكنك الوثوق بها.</p>
+            </div>
+            <div class="feature-item">
+                <img src="https://via.placeholder.com/80x80?text=Support" alt="دعم فني">
+                <h3>دعم متواصل</h3>
+                <p>فريق دعم فني جاهز للإجابة على استفساراتك ومساعدتك في أي وقت.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="product-section">
+        <div class="container">
+            <h2>تشكيلتنا المميزة من الحواسيب</h2>
+            <div class="product-card">
+                <img src="https://via.placeholder.com/300x200?text=HP+Laptop" alt="حاسوب HP">
+                <h3>حاسوب HP احترافي</h3>
+                <p>أداء موثوق وتصميم أنيق، مثالي للعمل والدراسة والترفيه الخفيف. مزود بمعالج قوي وذاكرة وصول عشوائي كبيرة.</p>
+                <div class="price">7500 درهم مغربي</div>
+                <div class="free-delivery">توصيل مجاني</div>
+                <a href="#order-form-section" class="btn">اطلب الآن</a>
+            </div>
+            <div class="product-card">
+                <img src="https://via.placeholder.com/300x200?text=DELL+Laptop" alt="حاسوب DELL">
+                <h3>حاسوب DELL فائق الأداء</h3>
+                <p>قوة ومتانة لا مثيل لها، حاسوب DELL يقدم أفضل تجربة للمحترفين والمستخدمين الذين يطلبون الكثير من أجهزتهم.</p>
+                <div class="price">8900 درهم مغربي</div>
+                <div class="free-delivery">توصيل مجاني</div>
+                <a href="#order-form-section" class="btn">اطلب الآن</a>
+            </div>
+            <div class="product-card">
+                <img src="https://via.placeholder.com/300x200?text=LENOVO+Laptop" alt="حاسوب LENOVO">
+                <h3>حاسوب LENOVO مبتكر</h3>
+                <p>تصميم عصري وتقنيات مبتكرة، حاسوب LENOVO يلبي طموحاتك في العمل والإبداع واللعب بأداء سلس.</p>
+                <div class="price">6800 درهم مغربي</div>
+                <div class="free-delivery">توصيل مجاني</div>
+                <a href="#order-form-section" class="btn">اطلب الآن</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="order-form-section" class="order-form-section">
+        <div class="container">
+            <h2>أكمل طلبك الآن</h2>
+            <form class="order-form" action="https://formsubmit.co/Simoair6@gmail.com" method="POST">
+                <!-- إضافة حقل captcha مخفي لـ FormSubmit -->
+                <input type="hidden" name="_captcha" value="false">
+                <!-- توجيه المستخدم بعد الإرسال -->
+                <input type="hidden" name="_next" value="https://yourwebsite.com/thank-you.html">
+
+
+                <label for="first_name">الاسم الأول:</label>
+                <input type="text" id="first_name" name="الاسم الأول" required>
+
+                <label for="last_name">الاسم الثاني:</label>
+                <input type="text" id="last_name" name="الاسم الثاني" required>
+
+                <label for="phone">الهاتف:</label>
+                <input type="tel" id="phone" name="الهاتف" required>
+
+                <label for="email">البريد الإلكتروني:</label>
+                <input type="email" id="email" name="البريد الإلكتروني" required>
+
+                <label for="city">المدينة:</label>
+                <input type="text" id="city" name="المدينة" required>
+
+                <label for="computer_type">نوع الحاسوب المطلوب:</label>
+                <select id="computer_type" name="نوع الحاسوب المطلوب" required>
+                    <option value="">اختر نوع الحاسوب</option>
+                    <option value="HP">HP</option>
+                    <option value="DELL">DELL</option>
+                    <option value="LENOVO">LENOVO</option>
+                    <option value="Other">آخر (يرجى التحديد في الملاحظات)</option>
+                </select>
+
+                <div class="payment-options">
+                    <h3>طرق الدفع:</h3>
+                    <div class="payment-option">
+                        <label for="payment_cod">الدفع عند التسليم</label>
+                        <input type="radio" id="payment_cod" name="طريقة الدفع" value="الدفع عند التسليم" checked>
+                    </div>
+                    <div class="payment-option">
+                        <label for="payment_paypal">بايبال</label>
+                        <input type="radio" id="payment_paypal" name="طريقة الدفع" value="بايبال">
+                    </div>
+                    <p class="payment-info">إذا اخترت الدفع عبر بايبال، يرجى إرسال المبلغ إلى: **mohamed7zaoufi@gmail.com** وبعدها سنقوم بالتواصل معك لتأكيد الطلب.</p>
+                </div>
+
+                <button type="submit">تأكيد الطلب</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 PC E-SHOP PRO. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <!-- زر واتساب العائم -->
+    <a href="https://wa.me/YOUR_WHATSAPP_NUMBER" class="whatsapp-float" target="_blank" title="تواصل معنا عبر واتساب">
+        &#xf232; <!-- FontAwesome WhatsApp icon, you might need to link FontAwesome for this -->
+    </a>
+
+    <!-- إذا لم يكن لديك FontAwesome، يمكنك استخدام رمز SVG أو PNG -->
+    <!--
+    <a href="https://wa.me/YOUR_WHATSAPP_NUMBER" class="whatsapp-float" target="_blank" title="تواصل معنا عبر واتساب">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" style="width: 35px; height: 35px;">
+    </a>
+    -->
+
+</body>
+</html>
